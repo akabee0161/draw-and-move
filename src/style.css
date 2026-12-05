@@ -1,0 +1,279 @@
+/* このゲームの遊びの見た目。共通の見た目（タイトル画面・⏏・？・はねる動き）は src/common/common.css */
+
+.play-screen {
+  position: relative;
+  height: 100%;
+  padding-block: max(12px, env(safe-area-inset-top, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+
+.play-content {
+  height: 100%;
+}
+
+/* ---- 選ぶ画面（絵のボタンだけ。字は出さない） ---- */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 3vmin;
+  height: 100%;
+  /* 左上の ⏏・右上の ？ に重ならないように */
+  padding-inline: 72px;
+}
+
+.pick {
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 30vmin, 240px);
+  height: clamp(96px, 30vmin, 240px);
+  padding: 10px;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 4px 0 rgb(59 47 30 / 0.18);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.pick:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 2px 0 rgb(59 47 30 / 0.18);
+}
+
+.pick:focus-visible,
+.color-btn:focus-visible,
+.tool-btn:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.pick img,
+.pick .icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.menu-pictures .pick,
+.menu-categories .pick {
+  width: clamp(88px, 24vmin, 190px);
+  height: clamp(88px, 24vmin, 190px);
+}
+
+.icon {
+  display: block;
+}
+
+/* ---- 紙 ---- */
+
+.paper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  padding-inline: 72px;
+}
+
+.paper-sheet {
+  position: relative;
+  flex: none;
+  /* 高さいっぱい。ただし、横に入りきらない（正方形に近い横向き）ときは、道具の分（左右の余白・間・道具 306px）を引いた幅に抑える */
+  height: min(100%, calc(100vw - 306px));
+  max-height: 100%;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 rgb(59 47 30 / 0.18);
+  overflow: hidden;
+}
+
+.paper-canvas,
+.paper-lineart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-canvas {
+  /* 指でなぞったとき、スクロール・拡大が起きないように */
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.paper-lineart {
+  /* 白い内側が、塗った色を隠さないように */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.paper-tools {
+  display: grid;
+  grid-template-columns: repeat(2, 56px);
+  gap: 10px;
+  flex: none;
+}
+
+.color-btn {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 2px 0 rgb(59 47 30 / 0.25);
+  cursor: pointer;
+}
+
+.color-btn.selected {
+  outline: 4px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.tool-btn {
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--fg);
+  box-shadow: 0 2px 0 rgb(59 47 30 / 0.25);
+  cursor: pointer;
+}
+
+.tool-btn .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.check-btn {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* 縦向き: 紙を上に、道具を下に */
+@media (orientation: portrait) {
+  .paper {
+    flex-direction: column;
+    padding-inline: 0;
+    padding-top: 72px;
+    gap: 12px;
+  }
+
+  .paper-sheet {
+    height: auto;
+    width: 100%;
+    max-height: calc(100% - 140px);
+    max-width: calc(100% - 4px);
+  }
+
+  .paper-tools {
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    max-width: 560px;
+    gap: 6px;
+  }
+
+  .paper-tools > * {
+    width: 100%;
+    max-width: 56px;
+    justify-self: center;
+  }
+
+  .color-btn,
+  .tool-btn {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .menu {
+    padding-inline: 12px;
+    padding-top: 72px;
+  }
+}
+
+/* ---- 場面 ---- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.scene-sea {
+  background: linear-gradient(#c8edff, #6cc3f0);
+}
+
+.scene-sky {
+  background: linear-gradient(#7ec8ff, #dff3ff);
+}
+
+.scene-field {
+  background: linear-gradient(#bfe6ff, #eaf8ff);
+}
+
+.scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.creature {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.22));
+  animation: creature-pop 0.35s ease-out;
+}
+
+.creature.leaving {
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.4s ease-in, scale 0.4s ease-in;
+}
+
+@keyframes creature-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* 動く絵を隠さないよう、上の真ん中（左上の ⏏・右上の ？ の間）に置く */
+.stage-bar {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+}
+
+.stage-bar .pick {
+  width: 64px;
+  height: 64px;
+  padding: 14px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creature {
+    animation: none;
+  }
+}
