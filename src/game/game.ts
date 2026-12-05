@@ -149,6 +149,9 @@ export function startGame(root: HTMLElement, deps: GameDeps): void {
       const painted = current.hasInk();
       // 何も描いていない紙では、何も起きない（ぬりえは塗らなくても、線画のまま動く）
       if (!lineart && !painted) return;
+      // 線画がまだ読み込めていない・読み込めなかったときは、何も起こさない（読み込めたら、もう一度押せる）。
+      // 読み込めなかった画像を drawImage に渡すと、例外になる
+      if (lineart && !(lineart.complete && lineart.naturalWidth > 0)) return;
       const { paint, lineart: art } = current.snapshot();
       const rgba = composeCreature(paint, art);
       if (!rgba) return;

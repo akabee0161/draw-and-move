@@ -66,7 +66,13 @@ function installFakeCanvas() {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
     () => ctx as unknown as CanvasRenderingContext2D,
   );
-  return ctx;
+  // 線画の画像は、読み込み済みとして扱う（jsdom は画像を読み込まない）。`image.loaded = false` で、読み込み前・失敗を作る
+  const image = { loaded: true };
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(() => true);
+  vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockImplementation(() =>
+    image.loaded ? 512 : 0,
+  );
+  return Object.assign(ctx, { image });
 }
 
 describe('startGame', () => {
@@ -170,6 +176,26 @@ describe('startGame', () => {
     press($('.check-btn'));
     expect(creatures()).toHaveLength(0);
     expect(countVoice('dekita')).toBe(0);
+  });
+
+  it('colouring: pressing check while the line art is not loaded (or failed) does nothing and does not throw', () => {
+    const fake = installFakeCanvas();
+    press($('.mode-color'));
+    press($('.category-pick[data-key="sea"]'));
+    press($('.picture-pick[data-id="goldfish"]'));
+    fake.image.loaded = false;
+    // 読み込めていない線画は drawImage が例外を投げることがある
+    fake.drawImage = vi.fn(() => {
+      throw new DOMException('broken image', 'InvalidStateError');
+    });
+    expect(() => press($('.check-btn'))).not.toThrow();
+    expect(creatures()).toHaveLength(0);
+    expect(countVoice('dekita')).toBe(0);
+    expect($('.paper-canvas')).toBeTruthy(); // 紙のまま。読み込めたら、もう一度押せる
+    fake.image.loaded = true;
+    fake.drawImage = vi.fn();
+    press($('.check-btn'));
+    expect(creatures()).toHaveLength(1);
   });
 
   it('colouring without colouring anything: the line art moves, but "dekita" is not said', () => {

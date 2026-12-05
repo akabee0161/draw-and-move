@@ -83,7 +83,8 @@
 .paper-sheet {
   position: relative;
   flex: none;
-  height: 100%;
+  /* 高さいっぱい。ただし、横に入りきらない（正方形に近い横向き）ときは、道具の分（左右の余白・間・道具 306px）を引いた幅に抑える */
+  height: min(100%, calc(100vw - 306px));
   max-height: 100%;
   aspect-ratio: 1;
   background: #fff;

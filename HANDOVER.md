@@ -9,7 +9,7 @@
 段階: 実装（9 タスク中 8）
 次にやること:
 - Task 9: 最初の PR（→ `main`）を依頼者がマージ → 本番の deploy の成功を確かめる → 依頼者が本番の動作を確かめる
-- ankardo のカタログ登録の PR（`site/content/games/draw-and-move.json`・`_redirects`・スクリーンショット）。この PR で、ひな形・共通部分の課題を ISSUES.md に足す（「？」ボタンが 40px で 44px に足りない件など）
+- ankardo のカタログ登録の PR（`site/content/games/draw-and-move.json`・`_redirects`・スクリーンショット）。この PR で、ひな形・共通部分の課題を ISSUES.md に足す（新しい 2 件: 「？」ボタンが 40px で 44px に足りない件・`activate.ts` の `keyup` が押下と無関係に抑止期限を始める件。`preview.yml` の persist-credentials・`screens.ts`・`help.ts` は既に ISSUES の 11・12・14）
 - `develop` を作ってプレビューを確かめ、personal-work-hub のリンク集に足す
 
 ## 今の状態
