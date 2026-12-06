@@ -5,12 +5,10 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（この draw-and-move が 8 本目）
-段階: 実装（9 タスク中 8）
+3. ひな形を作り、残りの 8 本を作って公開する（完了。この draw-and-move が 8 本目）
+段階: 完了
 次にやること:
-- Task 9: 最初の PR（→ `main`）を依頼者がマージ → 本番の deploy の成功を確かめる → 依頼者が本番の動作を確かめる
-- ankardo のカタログ登録の PR（`site/content/games/draw-and-move.json`・`_redirects`・スクリーンショット）。この PR で、ひな形・共通部分の課題を ISSUES.md に足す（新しい 2 件: 「？」ボタンが 40px で 44px に足りない件・`activate.ts` の `keyup` が押下と無関係に抑止期限を始める件。`preview.yml` の persist-credentials・`screens.ts`・`help.ts` は既に ISSUES の 11・12・14）
-- `develop` を作ってプレビューを確かめ、personal-work-hub のリンク集に足す
+- なし（公開・カタログ登録・develop のプレビュー・personal-work-hub のリンクまで済み）。ISSUES.md の共通部分の課題は ankardo 側に残してある
 
 ## 今の状態
 
