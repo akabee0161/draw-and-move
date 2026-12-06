@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type Mock, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ItemsFile } from '../common/assets';
 import type { AudioPlayer } from '../common/audio';
 import { startGame } from './game';
@@ -78,7 +78,7 @@ function installFakeCanvas() {
 describe('startGame', () => {
   let root: HTMLElement;
   let audio: AudioPlayer;
-  let onExit: ReturnType<typeof vi.fn>;
+  let onExit: Mock<() => void>;
 
   const $ = (sel: string) => root.querySelector(sel) as HTMLElement;
   const $$ = (sel: string) => [...root.querySelectorAll(sel)] as HTMLElement[];
@@ -89,7 +89,10 @@ describe('startGame', () => {
     fire(canvas, 'pointermove', { pointerId: 1, clientX: 200, clientY: 200 });
     fire(canvas, 'pointerup', { pointerId: 1 });
   };
-  const played = () => (audio.play as ReturnType<typeof vi.fn>).mock.calls.map((c) => String(c[0]));
+  const played = () =>
+    (audio.play as unknown as Mock<(url: string) => Promise<void>>).mock.calls.map((c) =>
+      String(c[0]),
+    );
   const countVoice = (name: string) =>
     played().filter((u) => u.endsWith(`voice/${name}.wav`)).length;
   const creatures = () => $$('.creature:not(.leaving)');
@@ -288,7 +291,9 @@ describe('startGame', () => {
 
   it('does not stop when the voice cannot be loaded, and shows no error on the screen', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-    (audio.play as ReturnType<typeof vi.fn>).mockRejectedValue(new Error('読み込めない'));
+    (audio.play as unknown as Mock<(url: string) => Promise<void>>).mockRejectedValue(
+      new Error('読み込めない'),
+    );
     chooseDrawScene('sea');
     scribble();
     expect(() => press($('.check-btn'))).not.toThrow();
